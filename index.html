@@ -467,6 +467,24 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Exo 2',sans-serif;
 #toast.success{background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.35);color:#06b6d4;}
 #toast.danger{background:rgba(220,38,38,.12);border:1px solid rgba(220,38,38,.35);color:#ef4444;}
 </style>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+  // Global jonli ma'lumotlar bazasi sozlamalari
+  const firebaseConfig = {
+    databaseURL: "https://random-number-global-default-rtdb.firebaseio.com"
+  };
+
+  const firebaseApp = initializeApp(firebaseConfig);
+  const db = getDatabase(firebaseApp);
+  const blockRef = ref(db, 'globalBlocked');
+
+  window.firebaseDB = db;
+  window.blockRef = blockRef;
+  window.setDBBlock = (val) => set(blockRef, val);
+</script>
 </head>
 <body>
 <div id="bg"></div>
@@ -478,15 +496,13 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Exo 2',sans-serif;
 <div id="tapDot"></div>
 <div id="toast"></div>
 
-<!-- ══════════════ MAIN APP ══════════════ -->
 <div id="app">
   <div class="header">
     <div class="header-title">Tasodifiy Raqam<br>Generatori</div>
-    <div class="header-sub">(1-10)</div>
+    <div class="header-sub">(JONLI DB)</div>
   </div>
 
   <div class="stage">
-    <!-- ORBIT SYSTEM -->
     <div class="orbit-wrap">
       <div class="orbit-glow"></div>
       <div class="orbit-ring or1"></div>
@@ -504,7 +520,6 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Exo 2',sans-serif;
     <div class="num-label">Sizning tasodifiy<br>raqamingiz:</div>
   </div>
 
-  <!-- GENERATE BUTTON -->
   <div class="gen-btn-wrap">
     <button class="gen-btn" id="genBtn" onclick="generate()">
       <span class="dice-icon">🎲</span>
@@ -512,7 +527,6 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Exo 2',sans-serif;
     </button>
   </div>
 
-  <!-- HISTORY -->
   <div class="hist-section">
     <div class="hist-label">Avvalgi Raqamlar</div>
     <div class="hist-row" id="histRow">
@@ -524,7 +538,6 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Exo 2',sans-serif;
     </div>
   </div>
 
-  <!-- BOTTOM NAV -->
   <div class="bottom-nav">
     <div class="nav-item active" id="navGen">
       <div class="nav-icon">🎲</div>
@@ -536,20 +549,4 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Exo 2',sans-serif;
     </div>
     <div class="nav-item" id="navHistory">
       <div class="nav-icon">🕐</div>
-      <div class="nav-txt">History</div>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════ CONTROL PANEL ══════════════ -->
-<div id="ctrlOverlay">
-  <div class="ctrl-inner">
-    <div class="ctrl-badge">⚠ MAXFIY PANEL</div>
-    <div class="ctrl-title">CONTROL</div>
-    <div class="ctrl-sub">Raqam Boshqaruv Tizimi</div>
-
-    <div class="status-card">
-      <div class="status-card-label">Hozir bloklangan raqam</div>
-      <div id="ctrlNumShow" class="off">—</div>
-      <div id="ctrlStatusTxt" class="off">Blok yo'q</div>
-    
+      <div class=
