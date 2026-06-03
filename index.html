@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -39,10 +40,10 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Exo 2',sans-serif;
 @keyframes twinkle{0%,100%{opacity:.1;transform:scale(1);}50%{opacity:.9;transform:scale(1.4);}}
 
 /* Floating orbs */
-.orb{position:fixed;border-radius:50%;filter:blur(40px);pointer-events:none;animation:orbDrift var(--od) ease-in-out infinite var(--odelay);}
-.orb1{width:200px;height:200px;background:rgba(124,58,237,.25);top:-60px;left:-60px;--od:9s;--odelay:0s;}
-.orb2{width:160px;height:160px;background:rgba(236,72,153,.2);bottom:-40px;right:-40px;--od:11s;--odelay:-4s;}
-.orb3{width:120px;height:120px;background:rgba(6,182,212,.18);top:40%;right:10%;--od:7s;--odelay:-2s;}
+.orb{position:fixed;border-radius:50%;filter:blur(40px);pointer-events:none;animation:orbDrift var(--od) ease-in-out infinite var(--delay);}
+.orb1{width:200px;height:200px;background:rgba(124,58,237,.25);top:-60px;left:-60px;--od:9s;--delay:0s;}
+.orb2{width:160px;height:160px;background:rgba(236,72,153,.2);bottom:-40px;right:-40px;--od:11s;--delay:-4s;}
+.orb3{width:120px;height:120px;background:rgba(6,182,212,.18);top:40%;right:10%;--od:7s;--delay:-2s;}
 @keyframes orbDrift{0%,100%{transform:translate(0,0);}33%{transform:translate(15px,-20px);}66%{transform:translate(-10px,12px);}}
 
 /* ═══ APP SHELL ═══ */
@@ -342,7 +343,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Exo 2',sans-serif;
 .status-card{
   width:100%;background:rgba(0,0,0,.4);
   border:1px solid rgba(220,38,38,.2);border-radius:20px;
-  padding:24px;text-align:center;margin-bottom:24px;
+  padding:24px;text-align:center;margin-bottom:15px;
   position:relative;overflow:hidden;
 }
 .status-card::before{
@@ -453,6 +454,20 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Exo 2',sans-serif;
   transition:opacity .1s;
 }
 
+/* ═══ SILENT INDICATOR (XAVFSIZ) ═══ */
+#secretIndicator{
+  position:fixed;bottom:12px;right:12px;
+  width:4px;height:4px;border-radius:50%;
+  background:rgba(124,58,237,0.7);
+  z-index:9999;pointer-events:none;
+  opacity:0;
+  box-shadow:0 0 6px rgba(124,58,237,0.8);
+}
+@keyframes silentPulse{
+  0%,100%{opacity:0;transform:scale(1);}
+  50%{opacity:0.95;transform:scale(1.8);}
+}
+
 /* ═══ TOAST ═══ */
 #toast{
   position:fixed;bottom:100px;left:50%;
@@ -507,6 +522,7 @@ window._fbClearBlock = () => remove(blockRef);
 <div class="orb orb3"></div>
 <div id="secretZone"></div>
 <div id="tapDot"></div>
+<div id="secretIndicator"></div>
 <div id="toast"></div>
 
 <!-- ══════════════ MAIN APP ══════════════ -->
@@ -537,15 +553,3 @@ window._fbClearBlock = () => remove(blockRef);
 
   <!-- GENERATE BUTTON -->
   <div class="gen-btn-wrap">
-    <button class="gen-btn" id="genBtn" onclick="generate()">
-      <span class="dice-icon">🎲</span>
-      <span>Generatsiya Qilish</span>
-    </button>
-  </div>
-
-  <!-- HISTORY -->
-  <div class="hist-section">
-    <div class="hist-label">Avvalgi Raqamlar</div>
-    <div class="hist-row" id="histRow">
-      <div class="hist-bubble" style="opacity:.15">—</div>
-      <div class="hist-bubble" style="opacity:.15">—</d
